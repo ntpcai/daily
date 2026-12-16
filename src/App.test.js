@@ -1,16 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
-const PHRASE_NAMES = [
-  "What's your name?",
-  'My name is',
-  'How are you',
-  'I am happy',
-  'I am tired',
-  'I am hungry',
-  'I am thirsty',
-];
-
 const WORD_NAMES = [
   'stop',
   'exit',
@@ -43,16 +33,6 @@ const FOOD_NAMES = [
   'fish',
 ];
 
-const REQUEST_NAMES = [
-  "I'm thirsty",
-  'I want water please',
-  'I want coffee please',
-  'I want milk please',
-  'I want tea please',
-  'I want juice please',
-  'Thank you',
-];
-
 const STATE_NAMES = [
   'hot',
   'cool',
@@ -66,6 +46,21 @@ const STATE_NAMES = [
   'bored',
   'lazy',
   'calm',
+];
+
+const PLACE_NAMES = [
+  'hospital',
+  'pharmacy',
+  'supermarket',
+  'restroom',
+  'park',
+  'bus stop',
+  'left',
+  'right',
+  'straight',
+  'near',
+  'far',
+  'corner',
 ];
 
 let voices;
@@ -290,20 +285,10 @@ test('gives each button a random background with readable text', () => {
   });
 });
 
-test('navigates through all five pages with arrows', () => {
+test('navigates through all four pages with arrows', () => {
   const { container } = render(<App />);
 
   expect(previousPageButton()).toBeDisabled();
-  expect(nextPageButton()).toBeEnabled();
-
-  fireEvent.click(nextPageButton());
-
-  expect(screen.getByRole('heading', { name: /phrases/i })).toBeInTheDocument();
-  expect(container.querySelector('.app')).toHaveClass('phrases');
-  PHRASE_NAMES.forEach((name) => {
-    expect(screen.getByRole('button', { name })).toBeInTheDocument();
-  });
-  expect(previousPageButton()).toBeEnabled();
   expect(nextPageButton()).toBeEnabled();
 
   fireEvent.click(nextPageButton());
@@ -318,9 +303,9 @@ test('navigates through all five pages with arrows', () => {
 
   fireEvent.click(nextPageButton());
 
-  expect(screen.getByRole('heading', { name: /phrases 2/i })).toBeInTheDocument();
-  expect(container.querySelector('.app')).toHaveClass('requests');
-  REQUEST_NAMES.forEach((name) => {
+  expect(screen.getByRole('heading', { name: /states/i })).toBeInTheDocument();
+  expect(container.querySelector('.app')).toHaveClass('states');
+  STATE_NAMES.forEach((name) => {
     expect(screen.getByRole('button', { name })).toBeInTheDocument();
   });
   expect(previousPageButton()).toBeEnabled();
@@ -328,9 +313,9 @@ test('navigates through all five pages with arrows', () => {
 
   fireEvent.click(nextPageButton());
 
-  expect(screen.getByRole('heading', { name: /states/i })).toBeInTheDocument();
-  expect(container.querySelector('.app')).toHaveClass('states');
-  STATE_NAMES.forEach((name) => {
+  expect(screen.getByRole('heading', { name: /places/i })).toBeInTheDocument();
+  expect(container.querySelector('.app')).toHaveClass('places');
+  PLACE_NAMES.forEach((name) => {
     expect(screen.getByRole('button', { name })).toBeInTheDocument();
   });
   expect(previousPageButton()).toBeEnabled();
@@ -338,7 +323,7 @@ test('navigates through all five pages with arrows', () => {
 
   fireEvent.click(previousPageButton());
 
-  expect(screen.getByRole('heading', { name: /phrases 2/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /states/i })).toBeInTheDocument();
   expect(previousPageButton()).toBeEnabled();
   expect(nextPageButton()).toBeEnabled();
 
@@ -350,68 +335,15 @@ test('navigates through all five pages with arrows', () => {
 
   fireEvent.click(previousPageButton());
 
-  expect(screen.getByRole('heading', { name: /phrases/i })).toBeInTheDocument();
-  expect(previousPageButton()).toBeEnabled();
-  expect(nextPageButton()).toBeEnabled();
-
-  fireEvent.click(previousPageButton());
-
   expect(screen.getByRole('heading', { name: /words/i })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'stop' })).toBeInTheDocument();
   expect(previousPageButton()).toBeDisabled();
   expect(nextPageButton()).toBeEnabled();
 });
 
-test('pronounces a phrase and flashes its Chinese translation', () => {
-  render(<App />);
-
-  fireEvent.click(nextPageButton());
-
-  const button = screen.getByRole('button', { name: 'I am happy' });
-  fireEvent.click(button);
-  expect(button).toHaveTextContent('我很快樂');
-
-  act(() => {
-    jest.advanceTimersByTime(120);
-  });
-
-  expect(speechSynthesisMock.speak).toHaveBeenCalledTimes(1);
-  expect(utterances[0].text).toBe('I am happy');
-
-  act(() => {
-    utterances[0].onend();
-  });
-
-  expect(button).toHaveTextContent('I am happy');
-});
-
-test('plays a Taigi phrase clip on the phrase page', () => {
-  render(<App />);
-
-  fireEvent.click(nextPageButton());
-  fireEvent.click(languageButton());
-  fireEvent.click(languageButton());
-
-  const button = screen.getByRole('button', { name: '我真歡喜' });
-  fireEvent.click(button);
-
-  expect(button).toHaveTextContent('Guá tsin huann-hí');
-  expect(audioElements).toHaveLength(1);
-  expect(audioElements[0].src).toBe('/audio/phrase-i-am-happy.mp3');
-  expect(audioElements[0].play).toHaveBeenCalled();
-  expect(audioElements[0].playbackRate).toBe(1);
-
-  act(() => {
-    audioElements[0].onended();
-  });
-
-  expect(button).toHaveTextContent('我真歡喜');
-});
-
 test('plays a Taigi audio clip on the food page', () => {
   render(<App />);
 
-  fireEvent.click(nextPageButton());
   fireEvent.click(nextPageButton());
   fireEvent.click(languageButton());
   fireEvent.click(languageButton());
@@ -432,36 +364,9 @@ test('plays a Taigi audio clip on the food page', () => {
   expect(button).toHaveTextContent('牛肉');
 });
 
-test('plays a Taigi audio clip on the fourth phrase page', () => {
-  render(<App />);
-
-  fireEvent.click(nextPageButton());
-  fireEvent.click(nextPageButton());
-  fireEvent.click(nextPageButton());
-  fireEvent.click(languageButton());
-  fireEvent.click(languageButton());
-
-  const button = screen.getByRole('button', { name: '我欲水，拜託' });
-  fireEvent.click(button);
-
-  expect(button).toHaveTextContent('Guá beh tsuí, pài-thok');
-  expect(audioElements).toHaveLength(1);
-  expect(audioElements[0].src).toBe('/audio/phrase-want-water.mp3');
-  expect(audioElements[0].play).toHaveBeenCalled();
-  expect(audioElements[0].playbackRate).toBe(1);
-
-  act(() => {
-    audioElements[0].onended();
-  });
-
-  expect(button).toHaveTextContent('我欲水，拜託');
-});
-
 test('plays a Taigi audio clip on the states page', () => {
   render(<App />);
 
-  fireEvent.click(nextPageButton());
-  fireEvent.click(nextPageButton());
   fireEvent.click(nextPageButton());
   fireEvent.click(nextPageButton());
   fireEvent.click(languageButton());
@@ -481,4 +386,29 @@ test('plays a Taigi audio clip on the states page', () => {
   });
 
   expect(button).toHaveTextContent('緊張');
+});
+
+test('plays a Taigi audio clip on the places page', () => {
+  render(<App />);
+
+  fireEvent.click(nextPageButton());
+  fireEvent.click(nextPageButton());
+  fireEvent.click(nextPageButton());
+  fireEvent.click(languageButton());
+  fireEvent.click(languageButton());
+
+  const button = screen.getByRole('button', { name: '病院' });
+  fireEvent.click(button);
+
+  expect(button).toHaveTextContent('pēnn-īnn');
+  expect(audioElements).toHaveLength(1);
+  expect(audioElements[0].src).toBe('/audio/病院_pēnn-īnn.mp3');
+  expect(audioElements[0].play).toHaveBeenCalled();
+  expect(audioElements[0].playbackRate).toBe(1);
+
+  act(() => {
+    audioElements[0].onended();
+  });
+
+  expect(button).toHaveTextContent('病院');
 });

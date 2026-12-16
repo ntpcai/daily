@@ -58,12 +58,6 @@
   }
 }
 
-.app.phrases,
-.app.requests {
-  --rows: 7;
-  --columns: 1;
-}
-
 .app.food {
   --rows: 7;
   --columns: 2;

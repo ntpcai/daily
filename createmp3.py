@@ -49,6 +49,8 @@ COMPONENTS = {
     "牛奶": ("牛奶", "gû-ling", 1228, None),
     "茶": ("茶", "tê", 6537, None),
     "果汁": ("果汁", "kó-tsiap", 25116, None),
+    "公車": ("公車", "kong-tshia", 23445, None),
+    "站": ("站", "tsām", 6427, None),
 }
 
 WORDS = [
@@ -89,10 +91,22 @@ WORDS = [
     ("無聊", "bô-liâu", 24119),
     ("懶", "lán", 12769),
     ("平靜", "pîng-tsīng", 1811),
+    ("病院", "pēnn-īnn", 6357),
+    ("藥局", "io̍h-kio̍k", 12847),
+    ("超市", "tshiau-tshī", 24591),
+    ("便所", "piān-sóo", 4675),
+    ("公園", "kong-hn̂g", 739),
+    ("倒", "tó", 5706),
+    ("正", "tsiànn", 1655),
+    ("直直", "ti̍t-ti̍t", 4389),
+    ("近", "kīn", 4488),
+    ("遠", "hn̄g", 10856),
+    ("斡角", "uat-kak", 14436),
 ]
 
 COMPOSED_WORDS = [
     ("停車場", "thîng-tshia-tiûnn", ["停車", "場"]),
+    ("公車站", "kong-tshia-tsām", ["公車", "站"]),
 ]
 
 AUDIO_BASE_URL = "https://sutian.moe.edu.tw"

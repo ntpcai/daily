@@ -9,25 +9,20 @@ const TITLES = {
     ja: '日文 単語',
     taigi: '台語 詞彙',
   },
-  phrases: {
-    en: '英文 Phrases',
-    ja: '日文 文',
-    taigi: '台語 語句',
-  },
   food: {
     en: '英文 Food',
     ja: '日文 食べ物',
     taigi: '台語 食物',
   },
-  requests: {
-    en: '英文 Phrases 2',
-    ja: '日文 文 2',
-    taigi: '台語 語句 2',
-  },
   states: {
     en: '英文 States',
     ja: '日文 状態',
     taigi: '台語 狀態',
+  },
+  places: {
+    en: '英文 Places',
+    ja: '日文 場所・方向',
+    taigi: '台語 場所・方向',
   },
 };
 
@@ -319,180 +314,6 @@ const FOOD_WORDS = [
   },
 ];
 
-const PHRASES = [
-  {
-    id: 'whats-your-name',
-    chinese: '你叫什麼名字？',
-    en: { label: "What's your name?", speech: "What's your name?" },
-    ja: { label: 'お名前は何ですか？', speech: 'おなまえはなんですか？' },
-    taigi: {
-      label: '你叫啥物名？',
-      display: 'Lí kiò siánn-mih miâ?',
-      speech: 'Lí kiò siánn-mih miâ?',
-      audio: 'phrase-whats-your-name.mp3',
-    },
-  },
-  {
-    id: 'my-name-is',
-    chinese: '我的名字是',
-    en: { label: 'My name is', speech: 'My name is' },
-    ja: { label: '私の名前は', speech: 'わたしのなまえは' },
-    taigi: {
-      label: '我的名是',
-      display: 'Guá ê miâ sī',
-      speech: 'Guá ê miâ sī',
-      audio: 'phrase-my-name-is.mp3',
-    },
-  },
-  {
-    id: 'how-are-you',
-    chinese: '你好嗎？',
-    en: { label: 'How are you', speech: 'How are you' },
-    ja: { label: 'お元気ですか？', speech: 'おげんきですか？' },
-    taigi: {
-      label: '你好無？',
-      display: 'Lí hó bô?',
-      speech: 'Lí hó bô?',
-      audio: 'phrase-how-are-you.mp3',
-    },
-  },
-  {
-    id: 'i-am-happy',
-    chinese: '我很快樂',
-    en: { label: 'I am happy', speech: 'I am happy' },
-    ja: { label: '私は幸せです', speech: 'わたしはしあわせです' },
-    taigi: {
-      label: '我真歡喜',
-      display: 'Guá tsin huann-hí',
-      speech: 'Guá tsin huann-hí',
-      audio: 'phrase-i-am-happy.mp3',
-    },
-  },
-  {
-    id: 'i-am-tired',
-    chinese: '我很累',
-    en: { label: 'I am tired', speech: 'I am tired' },
-    ja: { label: '私は疲れました', speech: 'わたしはつかれました' },
-    taigi: {
-      label: '我真忝',
-      display: 'Guá tsin thiám',
-      speech: 'Guá tsin thiám',
-      audio: 'phrase-i-am-tired.mp3',
-    },
-  },
-  {
-    id: 'i-am-hungry',
-    chinese: '我餓了',
-    en: { label: 'I am hungry', speech: 'I am hungry' },
-    ja: { label: 'お腹が空きました', speech: 'おなかがすきました' },
-    taigi: {
-      label: '我腹肚枵矣',
-      display: 'Guá pak-tóo-iau--ah',
-      speech: 'Guá pak-tóo-iau--ah',
-      audio: 'phrase-i-am-hungry.mp3',
-    },
-  },
-  {
-    id: 'i-am-thirsty',
-    chinese: '我口渴了',
-    en: { label: 'I am thirsty', speech: 'I am thirsty' },
-    ja: { label: '喉が渇きました', speech: 'のどがかわきました' },
-    taigi: {
-      label: '我喙焦',
-      display: 'Guá tshuì-ta',
-      speech: 'Guá tshuì-ta',
-      audio: 'phrase-i-am-thirsty.mp3',
-    },
-  },
-];
-
-const REQUEST_PHRASES = [
-  {
-    id: 'im-thirsty',
-    chinese: '我口渴了',
-    en: { label: "I'm thirsty", speech: "I'm thirsty" },
-    ja: { label: '喉が渇きました', speech: 'のどがかわきました' },
-    taigi: {
-      label: '我喙焦',
-      display: 'Guá tshuì-ta',
-      speech: 'Guá tshuì-ta',
-      audio: 'phrase-im-thirsty.mp3',
-    },
-  },
-  {
-    id: 'want-water',
-    chinese: '我要水，謝謝',
-    en: { label: 'I want water please', speech: 'I want water please' },
-    ja: { label: '水をください', speech: 'みずをください' },
-    taigi: {
-      label: '我欲水，拜託',
-      display: 'Guá beh tsuí, pài-thok',
-      speech: 'Guá beh tsuí, pài-thok',
-      audio: 'phrase-want-water.mp3',
-    },
-  },
-  {
-    id: 'want-coffee',
-    chinese: '我要咖啡，謝謝',
-    en: { label: 'I want coffee please', speech: 'I want coffee please' },
-    ja: { label: 'コーヒーをください', speech: 'コーヒーをください' },
-    taigi: {
-      label: '我欲咖啡，拜託',
-      display: 'Guá beh ka-pi, pài-thok',
-      speech: 'Guá beh ka-pi, pài-thok',
-      audio: 'phrase-want-coffee.mp3',
-    },
-  },
-  {
-    id: 'want-milk',
-    chinese: '我要牛奶，謝謝',
-    en: { label: 'I want milk please', speech: 'I want milk please' },
-    ja: { label: '牛乳をください', speech: 'ぎゅうにゅうをください' },
-    taigi: {
-      label: '我欲牛奶，拜託',
-      display: 'Guá beh gû-ling, pài-thok',
-      speech: 'Guá beh gû-ling, pài-thok',
-      audio: 'phrase-want-milk.mp3',
-    },
-  },
-  {
-    id: 'want-tea',
-    chinese: '我要茶，謝謝',
-    en: { label: 'I want tea please', speech: 'I want tea please' },
-    ja: { label: 'お茶をください', speech: 'おちゃをください' },
-    taigi: {
-      label: '我欲茶，拜託',
-      display: 'Guá beh tê, pài-thok',
-      speech: 'Guá beh tê, pài-thok',
-      audio: 'phrase-want-tea.mp3',
-    },
-  },
-  {
-    id: 'want-juice',
-    chinese: '我要果汁，謝謝',
-    en: { label: 'I want juice please', speech: 'I want juice please' },
-    ja: { label: 'ジュースをください', speech: 'ジュースをください' },
-    taigi: {
-      label: '我欲果汁，拜託',
-      display: 'Guá beh kó-tsiap, pài-thok',
-      speech: 'Guá beh kó-tsiap, pài-thok',
-      audio: 'phrase-want-juice.mp3',
-    },
-  },
-  {
-    id: 'thank-you',
-    chinese: '謝謝你',
-    en: { label: 'Thank you', speech: 'Thank you' },
-    ja: { label: 'ありがとう', speech: 'ありがとう' },
-    taigi: {
-      label: '多謝',
-      display: 'to-siā',
-      speech: 'to-siā',
-      audio: 'phrase-thank-you.mp3',
-    },
-  },
-];
-
 const STATE_WORDS = [
   {
     id: 'hot',
@@ -610,12 +431,103 @@ const STATE_WORDS = [
   },
 ];
 
+const PLACE_WORDS = [
+  {
+    id: 'hospital',
+    chinese: '醫院',
+    en: { label: 'hospital', speech: 'hospital' },
+    ja: { label: '病院', speech: 'びょういん' },
+    taigi: { label: '病院', display: 'pēnn-īnn', speech: 'pēnn-īnn', audio: '病院_pēnn-īnn.mp3' },
+  },
+  {
+    id: 'pharmacy',
+    chinese: '藥局',
+    en: { label: 'pharmacy', speech: 'pharmacy' },
+    ja: { label: '薬局', speech: 'やっきょく' },
+    taigi: { label: '藥局', display: 'io̍h-kio̍k', speech: 'io̍h-kio̍k', audio: '藥局_io̍h-kio̍k.mp3' },
+  },
+  {
+    id: 'supermarket',
+    chinese: '超市',
+    en: { label: 'supermarket', speech: 'supermarket' },
+    ja: { label: 'スーパー', speech: 'スーパー' },
+    taigi: { label: '超市', display: 'tshiau-tshī', speech: 'tshiau-tshī', audio: '超市_tshiau-tshī.mp3' },
+  },
+  {
+    id: 'restroom',
+    chinese: '廁所',
+    en: { label: 'restroom', speech: 'restroom' },
+    ja: { label: 'トイレ', speech: 'トイレ' },
+    taigi: { label: '便所', display: 'piān-sóo', speech: 'piān-sóo', audio: '便所_piān-sóo.mp3' },
+  },
+  {
+    id: 'park',
+    chinese: '公園',
+    en: { label: 'park', speech: 'park' },
+    ja: { label: '公園', speech: 'こうえん' },
+    taigi: { label: '公園', display: 'kong-hn̂g', speech: 'kong-hn̂g', audio: '公園_kong-hn̂g.mp3' },
+  },
+  {
+    id: 'bus-stop',
+    chinese: '公車站',
+    en: { label: 'bus stop', speech: 'bus stop' },
+    ja: { label: 'バス停', speech: 'ばすてい' },
+    taigi: {
+      label: '公車站',
+      display: 'kong-tshia-tsām',
+      speech: 'kong-tshia-tsām',
+      audio: '公車站_kong-tshia-tsām.mp3',
+    },
+  },
+  {
+    id: 'left',
+    chinese: '左',
+    en: { label: 'left', speech: 'left' },
+    ja: { label: '左', speech: 'ひだり' },
+    taigi: { label: '倒', display: 'tó', speech: 'tó', audio: '倒_tó.mp3' },
+  },
+  {
+    id: 'right',
+    chinese: '右',
+    en: { label: 'right', speech: 'right' },
+    ja: { label: '右', speech: 'みぎ' },
+    taigi: { label: '正', display: 'tsiànn', speech: 'tsiànn', audio: '正_tsiànn.mp3' },
+  },
+  {
+    id: 'straight',
+    chinese: '直走',
+    en: { label: 'straight', speech: 'straight' },
+    ja: { label: 'まっすぐ', speech: 'まっすぐ' },
+    taigi: { label: '直直', display: 'ti̍t-ti̍t', speech: 'ti̍t-ti̍t', audio: '直直_ti̍t-ti̍t.mp3' },
+  },
+  {
+    id: 'near',
+    chinese: '近',
+    en: { label: 'near', speech: 'near' },
+    ja: { label: '近い', speech: 'ちかい' },
+    taigi: { label: '近', display: 'kīn', speech: 'kīn', audio: '近_kīn.mp3' },
+  },
+  {
+    id: 'far',
+    chinese: '遠',
+    en: { label: 'far', speech: 'far' },
+    ja: { label: '遠い', speech: 'とおい' },
+    taigi: { label: '遠', display: 'hn̄g', speech: 'hn̄g', audio: '遠_hn̄g.mp3' },
+  },
+  {
+    id: 'corner',
+    chinese: '轉角',
+    en: { label: 'corner', speech: 'corner' },
+    ja: { label: '角', speech: 'かど' },
+    taigi: { label: '斡角', display: 'uat-kak', speech: 'uat-kak', audio: '斡角_uat-kak.mp3' },
+  },
+];
+
 const PAGES = [
   { id: 'words', items: WORDS },
-  { id: 'phrases', items: PHRASES },
   { id: 'food', items: FOOD_WORDS },
-  { id: 'requests', items: REQUEST_PHRASES },
   { id: 'states', items: STATE_WORDS },
+  { id: 'places', items: PLACE_WORDS },
 ];
 
 function hslToRgb(hue, saturation, lightness) {
@@ -753,9 +665,20 @@ function App() {
 
         const range = document.createRange();
         range.selectNodeContents(button);
+
+        const text = button.textContent || '';
+        const averageGlyphWidth = /[A-Za-z]/.test(text) ? 0.62 : 1;
+        const availableWidth = Math.max(1, button.clientWidth - 12);
+        const widthLimit =
+          availableWidth / (Math.max(1, text.length) * averageGlyphWidth);
         let size = baseSize;
 
-        while (size > 12) {
+        if (Number.isFinite(widthLimit) && widthLimit > 0) {
+          size = Math.max(8, Math.min(size, Math.floor(widthLimit)));
+          button.style.fontSize = `${size}px`;
+        }
+
+        while (size > 8) {
           const textRect = range.getBoundingClientRect();
           const lines =
             typeof range.getClientRects === 'function'
